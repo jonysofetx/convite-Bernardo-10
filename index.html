@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Convite do Bernardo — CR7 Al Nassr</title>
+  <style>
+    /* Reset e corpo */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url("cristiano7.jpeg") no-repeat center center/cover;
+      color: white;
+      overflow: hidden;
+    }
+
+    /* Caixa do convite */
+    .convite {
+      text-align: center;
+      background: rgba(0,0,0,0.6);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 600px;
+      z-index: 10;
+      position: relative;
+    }
+
+    .convite h1 {
+      font-size: 50px;
+      margin-bottom: 10px;
+      color: rgb(231, 231, 10);
+      text-shadow: 2px 2px 8px black;
+    }
+
+    .convite p {
+      font-size: 24px;
+      margin: 10px 0;
+      text-shadow: 2px 2px 6px black;
+    }
+
+    /* Contador em estilo digital */
+    #contador {
+      font-size: 36px;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #00ffcc;
+      text-shadow: 0 0 20px #00ffcc, 0 0 40px #00cc99;
+      font-family: "Courier New", monospace;
+      background: rgba(0,0,0,0.5);
+      padding: 10px 20px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    /* Bolas animadas (particles) */
+    .particles { position: absolute; inset: 0; pointer-events: none; }
+    .particles span {
+      position: absolute;
+      bottom: -10px;
+      width: 60px;
+      height: 60px;
+      background: url("bola2.png") no-repeat center/contain;
+      animation: quicar 3s cubic-bezier(.28,.84,.42,1) infinite;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 0 8px rgb(73, 67, 67));
+    }
+
+    .particles span:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .particles span:nth-child(2) { left: 40%; animation-delay: 0.5s; }
+    .particles span:nth-child(3) { left: 70%; animation-delay: 1s; }
+    .particles span:nth-child(4) { left: 85%; animation-delay: 1.5s; }
+
+    @keyframes quicar {
+      0%   { transform: translateY(0) scale(1,1) rotate(0deg); }
+      30%  { transform: translateY(-200px) rotate(90deg); }
+      50%  { transform: translateY(0) scale(1.2,0.8) rotate(180deg); }
+      70%  { transform: translateY(-120px) rotate(270deg); }
+      100% { transform: translateY(0) scale(1,1) rotate(360deg); }
+    }
+
+    /* Responsividade */
+    @media (max-width: 480px) {
+      .convite { padding: 20px; max-width: 92%; }
+      .convite h1 { font-size: 36px; }
+      .convite p { font-size: 18px; }
+      #contador { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="convite" role="main">
+    <h1>Bernardo — Festa de 10 anos</h1>
+    <p>Você está convidado para a festa com tema CR7 (Al Nassr)</p>
+    <p><strong>Data:</strong> 11/10/2025 — <strong>Hora:</strong> 16:00</p>
+    <p><strong>Local:</strong> Escritório / Minha casa</p>
+
+    <div id="contador" aria-live="polite">Carregando contador...</div>
+
+    <div class="particles" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <script>
+    // Contador regressivo até 11/out/2025 16:00 (mês 9 = outubro)
+    (function(){
+      const target = new Date(2025, 9, 11, 16, 0, 0);
+      const el = document.getElementById('contador');
+
+      function pad(n){ return n.toString().padStart(2,'0'); }
+
+      function update(){
+        const now = new Date();
+        let diff = Math.max(0, target - now);
+        if (diff <= 0){
+          el.textContent = 'Começou!';
+          clearInterval(timer);
+          return;
+        }
+        const dias = Math.floor(diff / (1000*60*60*24));
+        diff -= dias * (1000*60*60*24);
+        const horas = Math.floor(diff / (1000*60*60));
+        diff -= horas * (1000*60*60);
+        const minutos = Math.floor(diff / (1000*60));
+        diff -= minutos * (1000*60);
+        const segundos = Math.floor(diff / 1000);
+
+        el.textContent = `${pad(dias)}d ${pad(horas)}h ${pad(minutos)}m ${pad(segundos)}s`;
+      }
+
+      update();
+      const timer = setInterval(update, 1000);
+    })();
+  </script>
+</body>
+</html>
